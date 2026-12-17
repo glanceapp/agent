@@ -6,6 +6,7 @@ COPY . .
 RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/agent .
 
 FROM alpine:3.22
+RUN apk upgrade --no-cache
 WORKDIR /app
 COPY --from=build /out/agent .
 EXPOSE 8080/tcp
