@@ -1,7 +1,0 @@
-FROM alpine:3.24
-
-WORKDIR /app
-COPY agent .
-
-EXPOSE 8080/tcp
-ENTRYPOINT ["/app/agent", "--config", "/app/config/agent.yml"]
